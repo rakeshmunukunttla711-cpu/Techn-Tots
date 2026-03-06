@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AroMi — Adaptive Health & Wellness AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Ambient background orbs -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<!-- Noise texture overlay -->
+<div class="noise-overlay"></div>
+
+<!-- ─── SPLASH / ONBOARDING ─────────────────────────────────────────────── -->
+<div id="splash-screen" class="splash-screen">
+  <div class="splash-content">
+    <div class="splash-logo">
+      <div class="logo-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" fill="url(#g1)"/>
+          <path d="M17 24c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle cx="24" cy="30" r="3" fill="white"/>
+          <defs><linearGradient id="g1" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        </svg>
+      </div>
+      <span class="logo-text">AroMi</span>
+    </div>
+    <p class="splash-tagline">Your Adaptive AI Wellness Coach</p>
+    <div class="splash-loader">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ONBOARDING WIZARD ───────────────────────────────────────────────── -->
+<div id="onboarding" class="onboarding hidden">
+  <div class="onboarding-container">
+
+    <div class="step-header">
+      <div class="step-logo">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" fill="url(#g2)"/>
+          <path d="M17 24c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle cx="24" cy="30" r="3" fill="white"/>
+          <defs><linearGradient id="g2" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        </svg>
+        <span>AroMi</span>
+      </div>
+      <div class="step-progress">
+        <div class="step-dots">
+          <span class="dot active" data-step="1"></span>
+          <span class="dot" data-step="2"></span>
+          <span class="dot" data-step="3"></span>
+          <span class="dot" data-step="4"></span>
+        </div>
+        <span class="step-label">Step <span id="current-step">1</span> of 4</span>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step-card active" id="step-1">
+      <div class="step-icon">👤</div>
+      <h2>Let's get to know you</h2>
+      <p class="step-sub">Personal details help us personalize everything for you.</p>
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Your Name</label>
+          <input type="text" id="ob-name" placeholder="e.g. Alex Rivera" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label>Age</label>
+          <input type="number" id="ob-age" placeholder="25" min="13" max="90">
+        </div>
+        <div class="input-group full">
+          <label>Gender</label>
+          <div class="pill-select" id="gender-select">
+            <button class="pill active" data-val="male">Male</button>
+            <button class="pill" data-val="female">Female</button>
+            <button class="pill" data-val="other">Other</button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Weight (kg)</label>
+          <input type="number" id="ob-weight" placeholder="70" min="30" max="250">
+        </div>
+        <div class="input-group">
+          <label>Height (cm)</label>
+          <input type="number" id="ob-height" placeholder="170" min="100" max="250">
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card" id="step-2">
+      <div class="step-icon">🎯</div>
+      <h2>What's your main goal?</h2>
+      <p class="step-sub">Be specific — your AI coach will tailor everything around this.</p>
+      <div class="goal-grid">
+        <button class="goal-card" data-val="weight_loss">
+          <span class="goal-emoji">🔥</span>
+          <span class="goal-title">Weight Loss</span>
+          <span class="goal-desc">Burn fat, get leaner</span>
+        </button>
+        <button class="goal-card" data-val="muscle_gain">
+          <span class="goal-emoji">💪</span>
+          <span class="goal-title">Muscle Gain</span>
+          <span class="goal-desc">Build strength & size</span>
+        </button>
+        <button class="goal-card" data-val="endurance">
+          <span class="goal-emoji">🏃</span>
+          <span class="goal-title">Endurance</span>
+          <span class="goal-desc">Run farther, breathe easier</span>
+        </button>
+        <button class="goal-card" data-val="maintenance">
+          <span class="goal-emoji">⚖️</span>
+          <span class="goal-title">Maintenance</span>
+          <span class="goal-desc">Stay fit & healthy</span>
+        </button>
+        <button class="goal-card" data-val="flexibility">
+          <span class="goal-emoji">🧘</span>
+          <span class="goal-title">Flexibility</span>
+          <span class="goal-desc">Move better, feel better</span>
+        </button>
+        <button class="goal-card" data-val="stress_relief">
+          <span class="goal-emoji">🌿</span>
+          <span class="goal-title">Stress Relief</span>
+          <span class="goal-desc">Mental & physical balance</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card" id="step-3">
+      <div class="step-icon">⚡</div>
+      <h2>Your fitness level</h2>
+      <p class="step-sub">Honest answer = better results. No judgment here.</p>
+      <div class="level-grid">
+        <button class="level-card" data-val="beginner">
+          <div class="level-bars"><span></span></div>
+          <span class="level-title">Beginner</span>
+          <span class="level-desc">New to exercise or returning after a long break</span>
+        </button>
+        <button class="level-card" data-val="intermediate">
+          <div class="level-bars"><span></span><span></span></div>
+          <span class="level-title">Intermediate</span>
+          <span class="level-desc">Working out 2-3x per week for 6+ months</span>
+        </button>
+        <button class="level-card" data-val="advanced">
+          <div class="level-bars"><span></span><span></span><span></span></div>
+          <span class="level-title">Advanced</span>
+          <span class="level-desc">Training consistently 4-5x per week</span>
+        </button>
+      </div>
+      <div class="form-grid" style="margin-top:1.5rem">
+        <div class="input-group full">
+          <label>Activity Level</label>
+          <select id="ob-activity" class="glass-select">
+            <option value="sedentary">Sedentary (desk job, little movement)</option>
+            <option value="light">Lightly Active (walks, light exercise)</option>
+            <option value="moderate" selected>Moderately Active (3-5 workouts/week)</option>
+            <option value="active">Very Active (intense training daily)</option>
+            <option value="very_active">Athlete (2x daily, heavy training)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card" id="step-4">
+      <div class="step-icon">🏥</div>
+      <h2>Health & Preferences</h2>
+      <p class="step-sub">Optional but helps your AI coach keep you safe.</p>
+      <div class="form-grid">
+        <div class="input-group full">
+          <label>Any health conditions? (optional)</label>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" value="diabetes"> Diabetes</label>
+            <label class="check-item"><input type="checkbox" value="hypertension"> Hypertension</label>
+            <label class="check-item"><input type="checkbox" value="knee_pain"> Knee Pain</label>
+            <label class="check-item"><input type="checkbox" value="back_pain"> Back Pain</label>
+            <label class="check-item"><input type="checkbox" value="heart"> Heart Condition</label>
+            <label class="check-item"><input type="checkbox" value="none" checked> None</label>
+          </div>
+        </div>
+        <div class="input-group full">
+          <label>Diet preference</label>
+          <div class="pill-select" id="diet-select">
+            <button class="pill active" data-val="balanced">Balanced</button>
+            <button class="pill" data-val="vegetarian">Vegetarian</button>
+            <button class="pill" data-val="vegan">Vegan</button>
+            <button class="pill" data-val="keto">Keto</button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Workout days/week</label>
+          <input type="number" id="ob-days" placeholder="4" min="1" max="7">
+        </div>
+        <div class="input-group">
+          <label>Session duration (min)</label>
+          <input type="number" id="ob-duration" placeholder="45" min="15" max="120">
+        </div>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn-ghost" id="prev-step" onclick="prevStep()" style="display:none">← Back</button>
+      <button class="btn-primary" id="next-step" onclick="nextStep()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN APP ──────────────────────────────────────────────────────────── -->
+<div id="app" class="app hidden">
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <svg width="28" height="28" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" fill="url(#gn)"/>
+        <path d="M17 24c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <circle cx="24" cy="30" r="3" fill="white"/>
+        <defs><linearGradient id="gn" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+      </svg>
+      <span>AroMi</span>
+    </div>
+    <ul class="nav-items">
+      <li class="nav-item active" onclick="showTab('dashboard')" data-tab="dashboard">
+        <span class="nav-icon">⬡</span><span class="nav-label">Dashboard</span>
+      </li>
+      <li class="nav-item" onclick="showTab('chat')" data-tab="chat">
+        <span class="nav-icon">◈</span><span class="nav-label">AI Coach</span>
+      </li>
+      <li class="nav-item" onclick="showTab('workout')" data-tab="workout">
+        <span class="nav-icon">◉</span><span class="nav-label">Workout</span>
+      </li>
+      <li class="nav-item" onclick="showTab('nutrition')" data-tab="nutrition">
+        <span class="nav-icon">◎</span><span class="nav-label">Nutrition</span>
+      </li>
+      <li class="nav-item" onclick="showTab('progress')" data-tab="progress">
+        <span class="nav-icon">◐</span><span class="nav-label">Progress</span>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-chip" onclick="showTab('profile')">
+        <div class="user-avatar" id="sidebar-avatar">A</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebar-name">Loading...</span>
+          <span class="user-goal" id="sidebar-goal">—</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <button class="mob-nav-item active" onclick="showTab('dashboard')" data-tab="dashboard">
+      <span>⬡</span><small>Home</small>
+    </button>
+    <button class="mob-nav-item" onclick="showTab('chat')" data-tab="chat">
+      <span>◈</span><small>Coach</small>
+    </button>
+    <button class="mob-nav-item" onclick="showTab('workout')" data-tab="workout">
+      <span>◉</span><small>Workout</small>
+    </button>
+    <button class="mob-nav-item" onclick="showTab('nutrition')" data-tab="nutrition">
+      <span>◎</span><small>Nutrition</small>
+    </button>
+    <button class="mob-nav-item" onclick="showTab('progress')" data-tab="progress">
+      <span>◐</span><small>Progress</small>
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ── DASHBOARD TAB ─────────────────────────────────────────────── -->
+    <section id="tab-dashboard" class="tab-section active">
+      <div class="tab-header">
+        <div>
+          <h1 class="tab-title">Good <span id="greeting-time">Morning</span>, <span id="greeting-name">Champion</span> 👋</h1>
+          <p class="tab-sub" id="greeting-date">Today is a great day to move</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-glass" onclick="refreshDashboard()">↻ Refresh</button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card" id="stat-bmi">
+          <div class="stat-icon">📊</div>
+          <div class="stat-val" id="bmi-val">—</div>
+          <div class="stat-label">BMI</div>
+          <div class="stat-sub" id="bmi-cat">—</div>
+        </div>
+        <div class="stat-card" id="stat-cal">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-val" id="cal-val">—</div>
+          <div class="stat-label">Daily Calories</div>
+          <div class="stat-sub">Target</div>
+        </div>
+        <div class="stat-card" id="stat-streak">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-val" id="streak-val">0</div>
+          <div class="stat-label">Day Streak</div>
+          <div class="stat-sub">Keep it up!</div>
+        </div>
+        <div class="stat-card" id="stat-water">
+          <div class="stat-icon">💧</div>
+          <div class="stat-val" id="water-val">—L</div>
+          <div class="stat-label">Water Goal</div>
+          <div class="stat-sub">Daily target</div>
+        </div>
+      </div>
+
+      <!-- Today's Plan Row -->
+      <div class="cards-row">
+        <div class="glass-card today-workout-card">
+          <div class="card-header">
+            <h3>Today's Workout</h3>
+            <span class="badge badge-teal" id="workout-badge">Loading...</span>
+          </div>
+          <div class="card-body" id="dashboard-workout-preview">
+            <div class="loading-pulse">Loading your plan...</div>
+          </div>
+          <button class="btn-primary full-width" onclick="showTab('workout')">Start Workout →</button>
+        </div>
+
+        <div class="glass-card today-meal-card">
+          <div class="card-header">
+            <h3>Today's Nutrition</h3>
+            <span class="badge badge-violet" id="meal-badge">Loading...</span>
+          </div>
+          <div class="card-body" id="dashboard-meal-preview">
+            <div class="loading-pulse">Loading your meals...</div>
+          </div>
+          <button class="btn-primary full-width" onclick="showTab('nutrition')">See Full Plan →</button>
+        </div>
+      </div>
+
+      <!-- Quick Chat -->
+      <div class="glass-card quick-chat-card">
+        <div class="card-header">
+          <h3>💬 Quick Message to AI Coach</h3>
+        </div>
+        <div class="quick-chat-row">
+          <input type="text" id="quick-chat-input" placeholder="Ask anything — workouts, nutrition, motivation..." class="glass-input" onkeypress="if(event.key==='Enter')quickChat()">
+          <button class="btn-primary" onclick="quickChat()">Ask →</button>
+        </div>
+        <div class="quick-suggestions">
+          <button class="sugg-pill" onclick="quickChatFill('What should I eat today?')">What should I eat today?</button>
+          <button class="sugg-pill" onclick="quickChatFill('How do I stay motivated?')">How do I stay motivated?</button>
+          <button class="sugg-pill" onclick="quickChatFill('Show my workout for today')">Today\'s workout</button>
+        </div>
+        <div id="quick-chat-response" class="quick-response hidden"></div>
+      </div>
+
+      <!-- Habit Tracker -->
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>🗓️ Weekly Habit Tracker</h3>
+          <span class="badge badge-teal" id="habit-progress-badge">0/7</span>
+        </div>
+        <div class="habit-week" id="habit-week">
+          <!-- Filled by JS -->
+        </div>
+        <div class="habit-list">
+          <div class="habit-item" id="habit-workout">
+            <span class="habit-check" onclick="toggleHabit('workout')">○</span>
+            <span>Workout completed</span>
+          </div>
+          <div class="habit-item" id="habit-water">
+            <span class="habit-check" onclick="toggleHabit('water')">○</span>
+            <span>8 glasses of water</span>
+          </div>
+          <div class="habit-item" id="habit-sleep">
+            <span class="habit-check" onclick="toggleHabit('sleep')">○</span>
+            <span>7+ hours of sleep</span>
+          </div>
+          <div class="habit-item" id="habit-meals">
+            <span class="habit-check" onclick="toggleHabit('meals')">○</span>
+            <span>Healthy meals today</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CHAT TAB ───────────────────────────────────────────────────── -->
+    <section id="tab-chat" class="tab-section">
+      <div class="tab-header">
+        <div class="chat-header-info">
+          <div class="ai-avatar-ring">
+            <div class="ai-avatar">✦</div>
+            <div class="ai-status"></div>
+          </div>
+          <div>
+            <h1 class="tab-title">AroMi AI Coach</h1>
+            <p class="tab-sub">Adaptive · Personalized · Always On</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <!-- Welcome message injected by JS -->
+        </div>
+
+        <div class="chat-suggestions" id="chat-suggestions">
+          <button class="sugg-pill" onclick="sendSuggestion('Show me today\'s workout plan')">Today's workout</button>
+          <button class="sugg-pill" onclick="sendSuggestion('What should I eat for lunch?')">Lunch ideas</button>
+          <button class="sugg-pill" onclick="sendSuggestion('I need motivation today')">Motivate me</button>
+          <button class="sugg-pill" onclick="sendSuggestion('How much water should I drink?')">Hydration tips</button>
+        </div>
+
+        <div class="chat-input-area">
+          <input type="text" id="chat-input" placeholder="Ask your AI coach anything..." class="chat-input" onkeypress="if(event.key==='Enter')sendMessage()">
+          <button class="chat-send-btn" onclick="sendMessage()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WORKOUT TAB ────────────────────────────────────────────────── -->
+    <section id="tab-workout" class="tab-section">
+      <div class="tab-header">
+        <div>
+          <h1 class="tab-title">Your Workout Plan</h1>
+          <p class="tab-sub" id="workout-day-label">Loading today's session...</p>
+        </div>
+        <button class="btn-glass" onclick="loadWorkout()">↻ New Plan</button>
+      </div>
+
+      <div id="workout-content">
+        <div class="loading-pulse">Building your personalized workout...</div>
+      </div>
+    </section>
+
+    <!-- ── NUTRITION TAB ──────────────────────────────────────────────── -->
+    <section id="tab-nutrition" class="tab-section">
+      <div class="tab-header">
+        <div>
+          <h1 class="tab-title">Nutrition Plan</h1>
+          <p class="tab-sub">Fueling your <span id="nutrition-goal-label">goals</span></p>
+        </div>
+        <button class="btn-glass" onclick="loadNutrition()">↻ Refresh</button>
+      </div>
+
+      <div id="nutrition-content">
+        <div class="loading-pulse">Crafting your meal plan...</div>
+      </div>
+    </section>
+
+    <!-- ── PROGRESS TAB ───────────────────────────────────────────────── -->
+    <section id="tab-progress" class="tab-section">
+      <div class="tab-header">
+        <div>
+          <h1 class="tab-title">Your Progress</h1>
+          <p class="tab-sub">Every rep counts. Here's proof.</p>
+        </div>
+        <button class="btn-primary" onclick="openLogModal()">+ Log Today</button>
+      </div>
+
+      <div id="progress-content">
+        <div class="loading-pulse">Loading your stats...</div>
+      </div>
+    </section>
+
+    <!-- ── PROFILE TAB ────────────────────────────────────────────────── -->
+    <section id="tab-profile" class="tab-section">
+      <div class="tab-header">
+        <h1 class="tab-title">Your Profile</h1>
+      </div>
+      <div id="profile-content">
+        <div class="loading-pulse">Loading profile...</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Log Workout Modal -->
+<div id="log-modal" class="modal hidden">
+  <div class="modal-backdrop" onclick="closeLogModal()"></div>
+  <div class="modal-card glass-card">
+    <h3>📝 Log Today's Workout</h3>
+    <div class="form-grid">
+      <div class="input-group">
+        <label>Duration (minutes)</label>
+        <input type="number" id="log-duration" placeholder="45" class="glass-input">
+      </div>
+      <div class="input-group">
+        <label>Calories Burned</label>
+        <input type="number" id="log-calories" placeholder="300" class="glass-input">
+      </div>
+      <div class="input-group">
+        <label>Exercises Completed</label>
+        <input type="number" id="log-exercises" placeholder="5" class="glass-input">
+      </div>
+      <div class="input-group">
+        <label>How did it feel?</label>
+        <div class="pill-select" id="mood-select">
+          <button class="pill" data-val="great">💪 Great</button>
+          <button class="pill active" data-val="good">😊 Good</button>
+          <button class="pill" data-val="tough">😤 Tough</button>
+        </div>
+      </div>
+      <div class="input-group full">
+        <label>Notes (optional)</label>
+        <input type="text" id="log-notes" placeholder="How was your session?" class="glass-input">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeLogModal()">Cancel</button>
+      <button class="btn-primary" onclick="submitLog()">Save Workout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
